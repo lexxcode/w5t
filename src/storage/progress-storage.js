@@ -29,7 +29,9 @@ const isWorkout = (value) => isObject(value)
     && Array.isArray(value.doneReps)
     && isRepsList(value.doneReps, value.doneReps.length)
     && (value.phase === 'done' ? value.doneReps.length === setCount : value.doneReps.length < setCount)
-    && (value.phase === 'rest' ? Number.isFinite(value.restEndsAt) : value.restEndsAt === null)
+    && (value.phase === 'rest'
+        ? Number.isFinite(value.restStartedAt) && Number.isFinite(value.restEndsAt) && value.restEndsAt > value.restStartedAt
+        : value.restStartedAt === null && value.restEndsAt === null)
 
 const readSettings = (value, defaults) => {
     const settings = isObject(value) ? value : {}

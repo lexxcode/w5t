@@ -1,6 +1,8 @@
 export const tabs = ['today', 'history', 'settings']
 
-export const readTab = (hash) => {
+const routes = [...tabs, 'level']
+
+export const readRoute = (hash) => {
     const name = hash.replace(/^#/, '')
-    return tabs.includes(name) ? name : tabs[0]
+    return routes.includes(name) ? name : tabs[0]
 }

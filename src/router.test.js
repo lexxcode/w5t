@@ -1,15 +1,16 @@
 import { describe, expect, it } from 'vitest'
-import { readTab } from './router.js'
+import { readRoute } from './router.js'
 
-describe('readTab', () => {
-    it('reads the tab name from the hash', () => {
-        expect(readTab('#history')).toBe('history')
-        expect(readTab('#settings')).toBe('settings')
+describe('readRoute', () => {
+    it('reads the screen name from the hash', () => {
+        expect(readRoute('#history')).toBe('history')
+        expect(readRoute('#settings')).toBe('settings')
+        expect(readRoute('#level')).toBe('level')
     })
 
     it('opens Today for an empty or unknown hash', () => {
-        expect(readTab('')).toBe('today')
-        expect(readTab('#')).toBe('today')
-        expect(readTab('#unknown')).toBe('today')
+        expect(readRoute('')).toBe('today')
+        expect(readRoute('#')).toBe('today')
+        expect(readRoute('#unknown')).toBe('today')
     })
 })

@@ -15,6 +15,7 @@ export const startWorkout = (level) => ({
     plannedReps: getPlannedReps(level),
     doneReps: [],
     phase: 'set',
+    restStartedAt: null,
     restEndsAt: null,
 })
 
@@ -30,7 +31,7 @@ export const finishSet = (workout, reps, { isRestTimerOn, restSeconds }, now) =>
     if (!isRestTimerOn) {
         return { ...workout, doneReps }
     }
-    return { ...workout, doneReps, phase: 'rest', restEndsAt: now + restSeconds * millisecondsPerSecond }
+    return { ...workout, doneReps, phase: 'rest', restStartedAt: now, restEndsAt: now + restSeconds * millisecondsPerSecond }
 }
 
 export const addRestTime = (workout, seconds) => {
@@ -40,7 +41,12 @@ export const addRestTime = (workout, seconds) => {
 
 export const endRest = (workout) => {
     requirePhase(workout, 'rest')
-    return { ...workout, phase: 'set', restEndsAt: null }
+    return { ...workout, phase: 'set', restStartedAt: null, restEndsAt: null }
+}
+
+export const readRestSecondsTotal = (workout) => {
+    requirePhase(workout, 'rest')
+    return Math.round((workout.restEndsAt - workout.restStartedAt) / millisecondsPerSecond)
 }
 
 export const readRestSecondsLeft = (workout, now) => {

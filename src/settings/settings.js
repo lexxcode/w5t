@@ -2,8 +2,8 @@ import { supportedLanguages } from '../i18n/language.js'
 
 export const restStepSeconds = 15
 
-const shortestRestSeconds = 15
-const longestRestSeconds = 300
+export const shortestRestSeconds = 15
+export const longestRestSeconds = 300
 
 export const defaultSettings = {
     language: null,

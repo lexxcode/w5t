@@ -1,0 +1,100 @@
+.timer {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-5);
+}
+
+:host([data-is-over]) .label {
+    color: var(--color-rest);
+}
+
+.ring {
+    position: relative;
+    width: min(17.5rem, 80vw);
+    aspect-ratio: 1;
+}
+
+.ring svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.ring circle {
+    fill: none;
+    stroke-width: 12;
+}
+
+.track {
+    stroke: color-mix(in srgb, var(--color-rest) 18%, transparent);
+}
+
+.left {
+    stroke: var(--color-rest);
+    stroke-linecap: round;
+    transition: stroke-dasharray 0.25s linear;
+}
+
+.time {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+}
+
+.seconds-left {
+    font-size: 6rem;
+    line-height: 1;
+}
+
+.rest-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+}
+
+.rest-buttons .pill-button {
+    border-color: color-mix(in srgb, var(--color-rest) 40%, transparent);
+}
+
+:host([data-is-over]) [data-part="skip"] {
+    border-color: transparent;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+}
+
+.next {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+}
+
+.next > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+}
+
+.next-set {
+    font-size: 1.0625rem;
+    font-weight: 600;
+}
+
+.next-reps {
+    font-size: 2.75rem;
+    line-height: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .left {
+        transition: none;
+    }
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addRestTime, endRest, finishSet, readRestSecondsLeft, startWorkout } from './workout.js'
+import { addRestTime, endRest, finishSet, readRestSecondsLeft, readRestSecondsTotal, startWorkout } from './workout.js'
 
 const restOn = { isRestTimerOn: true, restSeconds: 90 }
 const restOff = { isRestTimerOn: false, restSeconds: 90 }
@@ -17,6 +17,7 @@ describe('startWorkout', () => {
             plannedReps: [10, 8, 6, 6, 6],
             doneReps: [],
             phase: 'set',
+            restStartedAt: null,
             restEndsAt: null,
         })
     })
@@ -27,6 +28,7 @@ describe('finishSet', () => {
         const workout = finishSet(startWorkout(1), 6, restOn, startTime)
         expect(workout.doneReps).toEqual([6])
         expect(workout.phase).toBe('rest')
+        expect(workout.restStartedAt).toBe(startTime)
         expect(workout.restEndsAt).toBe(startTime + 90_000)
     })
 
@@ -70,11 +72,17 @@ describe('rest', () => {
     })
 
     it('adds time to the current rest', () => {
-        expect(readRestSecondsLeft(addRestTime(resting, 15), startTime)).toBe(105)
+        const longerRest = addRestTime(resting, 15)
+        expect(readRestSecondsLeft(longerRest, startTime)).toBe(105)
+        expect(readRestSecondsTotal(longerRest)).toBe(105)
+    })
+
+    it('knows the full length of the rest', () => {
+        expect(readRestSecondsTotal(resting)).toBe(90)
     })
 
     it('ends the rest and opens the next set', () => {
-        expect(endRest(resting)).toMatchObject({ phase: 'set', restEndsAt: null, doneReps: [6] })
+        expect(endRest(resting)).toMatchObject({ phase: 'set', restStartedAt: null, restEndsAt: null, doneReps: [6] })
     })
 
     it('rejects rest changes outside a rest', () => {
