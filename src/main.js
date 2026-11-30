@@ -9,6 +9,8 @@ import { SetScreen } from './components/set-screen.js'
 import { SettingsScreen } from './components/settings-screen.js'
 import { TabBar } from './components/tab-bar.js'
 import { TodayScreen } from './components/today-screen.js'
+import { keepScreenOnDuringWorkouts } from './device/screen-wake-lock.js'
+import { appStore } from './state/app-store.js'
 
 const registerServiceWorker = () => navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`)
 
@@ -23,6 +25,7 @@ customElements.define('w5t-result-screen', ResultScreen)
 customElements.define('w5t-app', AppShell)
 
 navigator.storage.persist()
+keepScreenOnDuringWorkouts(appStore)
 
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
     registerServiceWorker()

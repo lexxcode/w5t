@@ -98,3 +98,7 @@
         transition: none;
     }
 }
+
+:host([data-is-over]) .left {
+    visibility: hidden;
+}

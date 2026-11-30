@@ -12,6 +12,7 @@ const styleSheet = createStyleSheet(styles)
 const ringRadius = 130
 const ringLength = 2 * Math.PI * ringRadius
 const tickMilliseconds = 250
+const restOverVibration = [200, 100, 200]
 
 const template = `
     ${workoutTopBarTemplate}
@@ -48,6 +49,7 @@ export class RestScreen extends HTMLElement {
     #workout = null
     #language = null
     #timerId = null
+    #signaledRestEndsAt = null
 
     constructor() {
         super()
@@ -84,6 +86,10 @@ export class RestScreen extends HTMLElement {
         const secondsLeft = readRestSecondsLeft(this.#workout, Date.now())
         const secondsTotal = readRestSecondsTotal(this.#workout)
         const isOver = secondsLeft === 0
+        if (isOver && this.#signaledRestEndsAt !== this.#workout.restEndsAt) {
+            this.#signaledRestEndsAt = this.#workout.restEndsAt
+            navigator.vibrate?.(restOverVibration)
+        }
         this.toggleAttribute('data-is-over', isOver)
         this.#parts.heading.textContent = getText(this.#language, isOver ? 'rest.over' : 'rest.title')
         this.#parts.secondsLeft.textContent = formatDuration(secondsLeft)
