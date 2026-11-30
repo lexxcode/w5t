@@ -2,7 +2,7 @@ import { dictionaries } from './dictionaries.js'
 
 const defaultLanguage = 'en'
 
-const supportedLanguages = Object.keys(dictionaries)
+export const supportedLanguages = Object.keys(dictionaries)
 
 export const pickLanguage = (preferredLanguages) => {
     const baseLanguages = preferredLanguages.map((tag) => tag.toLowerCase().split('-')[0])

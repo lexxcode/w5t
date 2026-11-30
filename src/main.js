@@ -8,6 +8,8 @@ const registerServiceWorker = () => navigator.serviceWorker.register(`${import.m
 customElements.define('w5t-tab-bar', TabBar)
 customElements.define('w5t-app', AppShell)
 
+navigator.storage.persist()
+
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
     registerServiceWorker()
 }

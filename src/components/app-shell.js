@@ -1,14 +1,15 @@
 import { getText, pickLanguage } from '../i18n/language.js'
 import { readTab } from '../router.js'
+import { appStore } from '../state/app-store.js'
 import styles from './app-shell.css?inline'
 import { createStyleSheet } from './create-style-sheet.js'
 
 const styleSheet = createStyleSheet(styles)
 
 export class AppShell extends HTMLElement {
-    #language = pickLanguage(navigator.languages)
     #title = document.createElement('h1')
     #tabBar = document.createElement('w5t-tab-bar')
+    #stopWatchingState = null
     #showCurrentTab = () => this.#render(readTab(location.hash))
 
     constructor() {
@@ -21,19 +22,22 @@ export class AppShell extends HTMLElement {
     }
 
     connectedCallback() {
-        document.documentElement.lang = this.#language
         window.addEventListener('hashchange', this.#showCurrentTab)
+        this.#stopWatchingState = appStore.subscribe(this.#showCurrentTab)
         this.#showCurrentTab()
     }
 
     disconnectedCallback() {
         window.removeEventListener('hashchange', this.#showCurrentTab)
+        this.#stopWatchingState()
     }
 
     #render(tab) {
-        const tabName = getText(this.#language, `tab.${tab}`)
-        this.#title.textContent = tabName
+        const language = appStore.getState().settings.language ?? pickLanguage(navigator.languages)
+        const tabName = getText(language, `tab.${tab}`)
+        document.documentElement.lang = language
         document.title = `${tabName} · w5t`
-        this.#tabBar.update({ currentTab: tab, language: this.#language })
+        this.#title.textContent = tabName
+        this.#tabBar.update({ currentTab: tab, language })
     }
 }

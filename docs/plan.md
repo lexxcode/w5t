@@ -79,10 +79,11 @@ over the tab bar as one full-screen flow, so the user can't leave a workout by a
 ```
 src/
 ├── program/        pull-up formulas and level rules: pure functions
-├── workout/        workout flow: pure state transitions
+├── workout/        workout steps and rest timer: pure state transitions
+├── settings/       default settings and their allowed values
+├── state/          app state actions, the store, the app's single store
 ├── storage/        load and save progress in localStorage, schema version
 ├── i18n/           ru and en dictionaries, current language
-├── store.js        app state, subscribe, dispatch
 ├── components/     custom elements, one per screen and per reusable part
 ├── styles/         design tokens and shared styles
 ├── router.js       tab from the URL hash
@@ -98,7 +99,14 @@ public/
   return new state. They are tested with Vitest in the Node environment.
 - **Store.** One module keeps the app state, saves it through `storage/` after every change and
   notifies subscribed components. Components send user actions to the store and render from its
-  state; they don't change state themselves.
+  state; they don't change state themselves. The store adds the current time to every action, so
+  the state changes themselves stay pure and testable.
+- **Actions.** `setLevel`, `startWorkout`, `finishSet` (with the reps done), `addRestTime`,
+  `endRest`, `closeWorkout`, `setLanguage`, `setRestTimer`, `setRestSeconds`. An action that
+  doesn't fit the current state, such as changing the level during a workout, throws an error.
+- **Saved data.** Level, settings, history and the workout in progress, so a reload or a closed
+  app resumes the workout where it stopped. When the saved data is unreadable, the app starts
+  fresh; when only some fields are invalid, only those fields fall back to their defaults.
 - **Components.** Each screen is a custom element with Shadow DOM. Shared tokens are CSS custom
   properties defined on `:root`, so they pass into every shadow tree. Component styles load with
   `import styles from './x.css?inline'` and are adopted as a `CSSStyleSheet`.
