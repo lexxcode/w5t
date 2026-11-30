@@ -1,0 +1,27 @@
+:host {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    min-height: 100dvh;
+}
+
+main {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 40rem;
+    margin-inline: auto;
+    padding-block: calc(env(safe-area-inset-top, 0rem) + var(--space-8)) var(--space-6);
+    padding-inline: max(var(--space-5), env(safe-area-inset-left, 0rem)) max(var(--space-5), env(safe-area-inset-right, 0rem));
+}
+
+h1 {
+    margin: 0;
+    font-family: var(--font-figures);
+    font-size: var(--text-title);
+    font-weight: 700;
+    line-height: 1;
+}
+
+w5t-tab-bar {
+    position: sticky;
+    bottom: 0;
+}

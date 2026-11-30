@@ -13,6 +13,8 @@ the next level.
 | Install | Web app manifest, icons, standalone display, works offline through a service worker |
 | Data | Stays on the device in `localStorage`, no server, no accounts |
 | Language | Russian and English, switchable in settings, first choice taken from the browser language |
+| Fonts | System fonts only, no web fonts: nothing to download, works offline at once |
+| CSS sizes | Every size in `rem` (1 rem = 16 px by default), so the layout follows the user's text size |
 | Scope of v1 | Today's workout, ticking sets, rest timer, level up, workout history, manual level choice |
 
 ## Pull-up program
@@ -83,8 +85,13 @@ src/
 ├── store.js        app state, subscribe, dispatch
 ├── components/     custom elements, one per screen and per reusable part
 ├── styles/         design tokens and shared styles
-├── sw.js           service worker
+├── router.js       tab from the URL hash
 └── main.js         registers the elements and the service worker
+
+public/
+├── sw.js           service worker, served as is at a fixed address
+├── manifest.webmanifest
+└── icons/
 ```
 
 - **Pure core.** Formulas, level rules and the workout flow are plain functions that take state and
@@ -115,10 +122,12 @@ src/
   and a 180 px `apple-touch-icon` for iOS.
 - `index.html`: `theme-color` for light and dark, `viewport-fit=cover` so the layout can use the
   safe areas around the notch and the home indicator.
-- Service worker, written by hand, no plugin:
-  - pages: network first, falling back to the cached page offline;
-  - built assets: cached on first use, since their file names change with every build;
-  - old caches are removed when a new version activates.
+- Service worker, written by hand, no plugin, registered only in the production build:
+  - on install it loads the app page and caches every same-origin file the page links to, so the
+    app opens offline right after the first visit;
+  - pages: network first, falling back to the cached page offline; each fresh page refreshes the
+    cache and removes build files the new page no longer links to;
+  - other files: from the cache, or from the network and then cached.
 
 ## Browser support
 

@@ -1,6 +1,7 @@
 import eslint from '@eslint/js'
 import stylistic from '@stylistic/eslint-plugin'
 import { defineConfig, globalIgnores } from 'eslint/config'
+import globals from 'globals'
 
 export default defineConfig(
     globalIgnores(['dist', 'coverage']),
@@ -8,11 +9,20 @@ export default defineConfig(
     {
         files: ['src/**/*.js'],
         languageOptions: {
-            globals: {
-                customElements: 'readonly',
-                document: 'readonly',
-                HTMLElement: 'readonly',
-            },
+            globals: globals.browser,
+        },
+    },
+    {
+        files: ['public/sw.js'],
+        languageOptions: {
+            sourceType: 'script',
+            globals: globals.serviceworker,
+        },
+    },
+    {
+        files: ['*.config.js'],
+        languageOptions: {
+            globals: globals.node,
         },
     },
     stylistic.configs.customize({
