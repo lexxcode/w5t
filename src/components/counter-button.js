@@ -1,4 +1,4 @@
-import { formatCountLabel, incrementCount } from '../counter'
+import { formatCountLabel, incrementCount } from '../counter.js'
 
 export class CounterButton extends HTMLElement {
     #count = 0
@@ -20,11 +20,5 @@ export class CounterButton extends HTMLElement {
 
     #render() {
         this.#button.textContent = formatCountLabel(this.#count)
-    }
-}
-
-declare global {
-    interface HTMLElementTagNameMap {
-        'w5t-counter-button': CounterButton
     }
 }

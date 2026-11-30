@@ -8,11 +8,10 @@
     },
     "scripts": {
         "dev": "vite",
-        "build": "tsc && vite build",
+        "build": "vite build",
         "preview": "vite preview",
         "test": "vitest",
         "test:run": "vitest run",
-        "typecheck": "tsc",
         "lint": "eslint .",
         "lint:fix": "eslint . --fix"
     },
@@ -20,7 +19,6 @@
         "@eslint/js": "10.0.1",
         "@stylistic/eslint-plugin": "6.0.1",
         "eslint": "10.16.0",
-        "typescript": "7.0.2",
         "vite": "8.4.0",
         "vitest": "5.1.2"
     }

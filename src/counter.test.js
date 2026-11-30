@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatCountLabel, incrementCount } from './counter'
+import { formatCountLabel, incrementCount } from './counter.js'
 
 describe('incrementCount', () => {
     it('adds one to the current count', () => {
