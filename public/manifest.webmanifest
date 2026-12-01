@@ -2,8 +2,6 @@
     "id": "./",
     "name": "w5t",
     "short_name": "w5t",
-    "description": "Тренировки подтягиваний по уровням",
-    "lang": "ru",
     "start_url": "./",
     "scope": "./",
     "display": "standalone",
