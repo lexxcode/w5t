@@ -4,24 +4,20 @@
         {
             "name": "vite-dev",
             "runtimeExecutable": "pnpm",
-            "runtimeArgs": [
-                "dev",
-                "--port",
-                "5173",
-                "--strictPort"
-            ],
+            "runtimeArgs": ["dev", "--port", "5173", "--strictPort"],
             "port": 5173
         },
         {
             "name": "vite-preview",
             "runtimeExecutable": "pnpm",
-            "runtimeArgs": [
-                "preview",
-                "--port",
-                "4173",
-                "--strictPort"
-            ],
+            "runtimeArgs": ["preview", "--port", "4173", "--strictPort"],
             "port": 4173
+        },
+        {
+            "name": "vite-preview-pages",
+            "runtimeExecutable": "pnpm",
+            "runtimeArgs": ["exec", "vite", "preview", "--base", "/w5t/", "--port", "4174", "--strictPort"],
+            "port": 4174
         }
     ]
 }

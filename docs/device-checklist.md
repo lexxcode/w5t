@@ -6,8 +6,8 @@ app, keep a phone screen on or vibrate, so these checks need a phone.
 ## Before you start
 
 The phone must open the app over HTTPS. A service worker and installing both need a secure
-address, and a plain `http://192.168.…` address on the local network is not one. Use a deployed
-copy (for example GitHub Pages) or an HTTPS tunnel to `pnpm preview`.
+address, and a plain `http://192.168.…` address on the local network is not one. Use the deployed
+copy at <https://lexxcode.github.io/w5t/>, which every push to `master` updates.
 
 ## Android, Chrome
 
