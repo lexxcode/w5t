@@ -3,6 +3,10 @@ body {
     height: 100%;
 }
 
+html {
+    touch-action: pan-x pan-y;
+}
+
 body {
     margin: 0;
     background: var(--color-ground);
