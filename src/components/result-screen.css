@@ -16,8 +16,9 @@
 .level-change {
     display: flex;
     align-items: center;
-    gap: var(--space-5);
-    padding: var(--space-6) var(--space-5);
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-4);
+    padding: var(--space-6) var(--space-4);
     background: var(--color-ink);
     color: var(--color-ground);
 }
@@ -41,12 +42,12 @@
 }
 
 .was .figure {
-    font-size: 4rem;
+    font-size: 3.5rem;
     font-weight: 600;
 }
 
 .now .figure {
-    font-size: 6rem;
+    font-size: 5rem;
 }
 
 .next-time {
